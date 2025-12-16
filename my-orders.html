@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | TiffinBox</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+    <header id="header">
+        <nav>
+            <div class="logo">TiffinBox</div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="ri-menu-3-line"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h2 class="section-title">My Orders</h2>
+
+            <div class="glass" style="padding: 1.5rem; border-radius: 12px; min-height: 400px;">
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Date</th>
+                                <th>Details</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="my-orders-body">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="no-orders-msg"
+                    style="display: none; text-align: center; padding: 2rem; color: var(--text-muted);">
+                    <i class="ri-shopping-basket-line"
+                        style="font-size: 3rem; margin-bottom: 1rem; display: block;"></i>
+                    <p>You haven't placed any orders yet.</p>
+                    <a href="menu.html" class="btn btn-primary" style="margin-top: 1rem;">Browse Menu</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 TiffinBox Service. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const ordersBody = document.getElementById('my-orders-body');
+            const noOrdersMsg = document.getElementById('no-orders-msg');
+
+            if (!currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Fetch orders from LocalStorage
+            const allOrders = JSON.parse(localStorage.getItem('tiffinOrders') || '[]');
+
+            // Filter orders for the current user
+            // Assuming orders are stored with 'email' or 'customer' matching current user
+            // In script.js, we save 'email' in the order object.
+            const myOrders = allOrders.filter(order => order.email === currentUser.email);
+
+            if (myOrders.length === 0) {
+                noOrdersMsg.style.display = 'block';
+                document.querySelector('.data-table').style.display = 'none';
+            } else {
+                noOrdersMsg.style.display = 'none';
+                ordersBody.innerHTML = myOrders.map(order => `
+                    <tr>
+                        <td><span style="font-family: monospace; color: var(--primary);">${order.id}</span></td>
+                        <td>${new Date(order.date).toLocaleDateString()}</td>
+                        <td>${order.details}</td>
+                        <td>$${order.amount || '-'}</td>
+                        <td>
+                            <span class="badge ${getStatusBadgeClass(order.status)}">
+                                ${order.status}
+                            </span>
+                        </td>
+                        <td>
+                            ${order.status === 'Pending' ?
+                        `<button onclick="cancelOrder('${order.id}')" class="btn btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; background: rgba(239, 68, 68, 0.1); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.2);">Cancel</button>`
+                        : '-'}
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        });
+
+        function getStatusBadgeClass(status) {
+            switch (status.toLowerCase()) {
+                case 'delivered': return 'badge-delivered';
+                case 'pending': return 'badge-pending';
+                case 'cancelled': return 'badge-cancelled';
+                default: return 'badge-pending';
+            }
+        }
+    </script>
+</body>
+
+</html>

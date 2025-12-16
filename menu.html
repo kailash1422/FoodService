@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weekly Menu | TiffinBox</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+    <header id="header">
+        <nav>
+            <div class="logo">TiffinBox</div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="ri-menu-3-line"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html" class="active">Menu</a></li>
+                <li><a href="bulk.html">Bulk Orders</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="container">
+            <h2 class="section-title">This Week's Specials</h2>
+            <div class="menu-grid">
+                <!-- Item 1 -->
+                <div class="menu-item glass">
+                    <div class="menu-img-container">
+                        <img src="https://images.unsplash.com/photo-1546833999-b9f58161d96c?auto=format&fit=crop&w=800&q=80"
+                            alt="Special Thali">
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">Deluxe Veg Thali</h3>
+                            <span class="menu-price">$12</span>
+                        </div>
+                        <p class="menu-desc">Paneer Butter Masala, Dal Makhani, 2 Butter Rotis, Jeera Rice, Salad, and
+                            Gulab Jamun.</p>
+                        <span class="tag tag-veg">Veg</span>
+                        <button class="btn btn-primary" onclick="orderItem('Deluxe Veg Thali', 12)"
+                            style="display: block; width: 100%; margin-top: 1rem; border-radius: 12px; font-size: 0.8rem; padding: 0.5rem;">Order
+                            Now</button>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="menu-item glass">
+                    <div class="menu-img-container">
+                        <img src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80"
+                            alt="Veg Biryani">
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">Paneer Tikka Biryani</h3>
+                            <span class="menu-price">$14</span>
+                        </div>
+                        <p class="menu-desc">Aromatic Basmati rice layered with marinated paneer cubes, exotic
+                            vegetables, and saffron milk. Served with Raita.</p>
+                        <span class="tag tag-veg">Veg</span>
+                        <button class="btn btn-primary" onclick="orderItem('Paneer Tikka Biryani', 14)"
+                            style="display: block; width: 100%; margin-top: 1rem; border-radius: 12px; font-size: 0.8rem; padding: 0.5rem;">Order
+                            Now</button>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="menu-item glass">
+                    <div class="menu-img-container">
+                        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?auto=format&fit=crop&w=800&q=80"
+                            alt="Curry">
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">Home Style Rajma Chawal</h3>
+                            <span class="menu-price">$10</span>
+                        </div>
+                        <p class="menu-desc">Comfort food at its best. Red kidney beans in thick gravy served with
+                            steamed rice.</p>
+                        <span class="tag tag-veg">Veg</span>
+                        <button class="btn btn-primary" onclick="orderItem('Home Style Rajma Chawal', 10)"
+                            style="display: block; width: 100%; margin-top: 1rem; border-radius: 12px; font-size: 0.8rem; padding: 0.5rem;">Order
+                            Now</button>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="menu-item glass">
+                    <div class="menu-img-container">
+                        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80"
+                            alt="Samosa">
+                    </div>
+                    <div class="menu-content">
+                        <div class="menu-header">
+                            <h3 class="menu-title">Mini Tiffin (Breakfast)</h3>
+                            <span class="menu-price">$8</span>
+                        </div>
+                        <p class="menu-desc">Idli, Vada, Sambar, and Coconut Chutney. Perfect start to the day.</p>
+                        <span class="tag tag-veg">Veg</span>
+                        <button class="btn btn-primary" onclick="orderItem('Mini Tiffin (Breakfast)', 8)"
+                            style="display: block; width: 100%; margin-top: 1rem; border-radius: 12px; font-size: 0.8rem; padding: 0.5rem;">Order
+                            Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 TiffinBox Service. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | TiffinBox</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                TiffinBox <span style="font-size: 0.8rem; color: var(--primary); font-weight: normal;">Admin</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active" onclick="switchTab('dashboard')"><i class="ri-dashboard-line"></i>
+                        Dashboard</a></li>
+                <li><a href="#" onclick="switchTab('orders')"><i class="ri-shopping-bag-3-line"></i> Orders</a></li>
+                <li><a href="#" onclick="switchTab('customers')"><i class="ri-user-line"></i> Customers</a></li>
+                <li><a href="#" onclick="switchTab('reports')"><i class="ri-file-list-3-line"></i> Reports</a></li>
+                <li style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.5rem;">
+                    <a href="#" onclick="logout()"><i class="ri-logout-box-line"></i> Logout</a>
+                </li>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <header class="admin-header">
+                <div style="display: flex; align-items: center;">
+                    <i class="ri-menu-2-line menu-toggle" onclick="toggleSidebar()"></i>
+                    <h2 id="page-title">Dashboard Overview</h2>
+                </div>
+                <div class="header-actions">
+                    <span class="admin-welcome">Welcome, Admin</span>
+                    <a href="index.html" class="btn btn-ghost">Visit Site</a>
+                    <button onclick="logout()" class="btn btn-primary btn-sm">Logout</button>
+                </div>
+            </header>
+
+            <!-- Dashboard Tab -->
+            <div id="dashboard-tab">
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <div class="stat-head">
+                            <span class="stat-title">Total Orders</span>
+                            <i class="ri-shopping-cart-2-line stat-icon"></i>
+                        </div>
+                        <div class="stat-value" id="total-orders-count">0</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-head">
+                            <span class="stat-title">Revenue (Est.)</span>
+                            <i class="ri-money-dollar-circle-line stat-icon"></i>
+                        </div>
+                        <div class="stat-value" id="total-revenue">$0</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-head">
+                            <span class="stat-title">Active Customers</span>
+                            <i class="ri-user-heart-line stat-icon"></i>
+                        </div>
+                        <div class="stat-value" id="total-customers-count">0</div>
+                    </div>
+                    <div class="stat-card glass">
+                        <div class="stat-head">
+                            <span class="stat-title">Pending Orders</span>
+                            <i class="ri-time-line stat-icon"></i>
+                        </div>
+                        <div class="stat-value" id="pending-orders-count">0</div>
+                    </div>
+                </div>
+
+                <div class="glass" style="padding: 1.5rem; border-radius: 12px;">
+                    <h3>Recent Activity</h3>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Service</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-orders-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="orders-tab" style="display: none;">
+                <div class="glass" style="padding: 1.5rem; border-radius: 12px;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                        <h3>All Orders Management</h3>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn"
+                                style="padding: 0.5rem 1rem; font-size: 0.8rem; background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.4);"
+                                onclick="clearAllOrders()">Clear All</button>
+                            <button class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.8rem;"
+                                onclick="generateDummyOrder()">+ Simulation Order</button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Customer</th>
+                                    <th>Type</th>
+                                    <th>Details</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="all-orders-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Customers Tab -->
+            <div id="customers-tab" style="display: none;">
+                <div class="glass" style="padding: 1.5rem; border-radius: 12px;">
+                    <h3>Customer Directory</h3>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Total Orders</th>
+                                    <th>Last Active</th>
+                                </tr>
+                            </thead>
+                            <tbody id="customers-body">
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reports-tab" style="display: none;">
+                <div class="glass" style="padding: 1.5rem; border-radius: 12px;">
+                    <h3>Sales & Order Report</h3>
+                    <div style="margin: 1.5rem 0; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <input type="date" id="report-date" class="form-control" style="width: auto; color: white;">
+                        <button class="btn btn-primary" onclick="generateDateReport()">Generate Report</button>
+                        <button class="btn btn-ghost" onclick="setReportDate('today')"
+                            style="background: rgba(255,255,255,0.05); color: white;">Today</button>
+                        <button class="btn btn-ghost" onclick="window.print()"
+                            style="background: rgba(255,255,255,0.05); color: white;">Print Report</button>
+                    </div>
+
+                    <!-- Report Stats -->
+                    <div class="stats-grid" style="margin-bottom: 2rem;">
+                        <div class="stat-card glass" style="padding: 1.5rem;">
+                            <div class="stat-head" style="margin-bottom: 0.5rem;">
+                                <span class="stat-title">Orders Found</span>
+                            </div>
+                            <div class="stat-value" id="report-count">0</div>
+                        </div>
+                        <div class="stat-card glass" style="padding: 1.5rem;">
+                            <div class="stat-head" style="margin-bottom: 0.5rem;">
+                                <span class="stat-title">Total Revenue</span>
+                            </div>
+                            <div class="stat-value" id="report-revenue">$0</div>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Details</th>
+                                    <th>Status</th>
+                                    <th>Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody id="report-body">
+                                <tr>
+                                    <td colspan="5" style="text-align: center; color: var(--text-muted);">Select a date
+                                        to generate report</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

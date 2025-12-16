@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | TiffinBox</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+    <header id="header">
+        <nav>
+            <div class="logo">TiffinBox</div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="ri-menu-3-line"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="bulk.html">Bulk Orders</a></li>
+                <li><a href="contact.html" class="active">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="container">
+            <h2 class="section-title">Get In Touch</h2>
+
+            <div class="grid" style="align-items: start;">
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <div class="card glass">
+                        <div class="card-icon"><i class="ri-map-pin-fill"></i></div>
+                        <h3>Our Kitchen</h3>
+                        <p>123 Foodie Lane, Flavor Town, City - 560001</p>
+                    </div>
+
+                    <div class="card glass" style="margin-top: 2rem;">
+                        <div class="card-icon"><i class="ri-phone-fill"></i></div>
+                        <h3>Call Us</h3>
+                        <p>+91 98765 43210</p>
+                        <p>Mon - Sat, 9am - 6pm</p>
+                    </div>
+
+                    <div class="card glass" style="margin-top: 2rem;">
+                        <div class="card-icon"><i class="ri-mail-fill"></i></div>
+                        <h3>Email</h3>
+                        <p>hello@tiffinbox.com</p>
+                        <p>support@tiffinbox.com</p>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="form-container glass" style="margin: 0; width: 100%;">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" class="form-control" required placeholder="Your Name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" class="form-control" required placeholder="your@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" class="form-control" rows="5" required
+                                placeholder="How can we help you?"></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary form-btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 TiffinBox Service. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

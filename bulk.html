@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Orders | TiffinBox</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+
+<body>
+    <header id="header">
+        <nav>
+            <div class="logo">TiffinBox</div>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="ri-menu-3-line"></i>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="bulk.html" class="active">Bulk Orders</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="container">
+            <h2 class="section-title">Catering & Bulk Orders</h2>
+
+            <div class="form-container glass">
+                <form id="bulkForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" required placeholder="John Doe">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" required placeholder="john@example.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-type">Event Type</label>
+                        <select id="event-type" class="form-control">
+                            <option value="corporate">Corporate Lunch</option>
+                            <option value="party">Private Party</option>
+                            <option value="wedding">Wedding</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="quantity">Number of Servings (Min 50)</label>
+                        <input type="number" id="quantity" class="form-control" min="50" required placeholder="50">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="details">Additional Details</label>
+                        <textarea id="details" class="form-control" rows="4"
+                            placeholder="Specific dietary requirements or preferences..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary form-btn">Request Quote</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 TiffinBox Service. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
